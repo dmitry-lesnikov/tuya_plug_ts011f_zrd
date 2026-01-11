@@ -1,7 +1,7 @@
 #include "app_main.h"
 
 // This REF get from https://github.com/esphome/esphome/blob/dev/esphome/components/bl0942/bl0942.h
-#define BL0942_POWER_REF        596
+#define BL0942_POWER_REF        596.0
 #define BL0942_VOLTAGE_REF      15873.35944299
 #define BL0942_CURRENT_REF      251213.46469622
 #define BL0942_ENERGY_REF       3304.61127328
@@ -238,13 +238,13 @@ void monitoring_handler() {
 
         if (complete) {
             if (checksum(pkt_in, PKT_SIZE) == pkt->crc) {
-                current = (uint16_t)((float)(pkt->i_rms/BL0942_CURRENT_REF*100.0));
-                voltage = (uint16_t)((float)(pkt->v_rms/BL0942_VOLTAGE_REF*100.0));
+                current = (uint16_t)((float)(pkt->i_rms / BL0942_CURRENT_REF * g_zcl_msAttrs.current_divisor));
+                voltage = (uint16_t)((float)(pkt->v_rms / BL0942_VOLTAGE_REF * g_zcl_msAttrs.voltage_divisor));
                 if (pkt->watt & 0x800000) pw = (pkt->watt | 0xFF000000) * -1;
                 else pw = pkt->watt;
-                power = (uint16_t)((float)(pw/BL0942_POWER_REF*1.0));
-                freq = (uint16_t)((float)(1000000.0/pkt->freq*100.0));
-                new_energy = (uint32_t)((float)(pkt->cf_cnt/BL0942_ENERGY_REF*100.0));
+                power = (uint16_t)((float)((float)pw / BL0942_POWER_REF * g_zcl_msAttrs.power_divisor));
+                freq = (uint16_t)((float)(1000000.0 / pkt->freq * g_zcl_msAttrs.freq_divisor));
+                new_energy = (uint32_t)((float)(pkt->cf_cnt / BL0942_ENERGY_REF * g_zcl_seAttrs.divisor));
 
 #if UART_PRINTF_MODE && DEBUG_MONITORING
                 printf("current_adc: %d,%s current: %d\r\n", pkt->i_rms, pkt->i_rms > 9?"\t":"\t\t", current);

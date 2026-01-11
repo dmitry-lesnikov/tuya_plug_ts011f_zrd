@@ -302,7 +302,7 @@ const zclAttrInfo_t onOff1_attrTbl[] = {
 zcl_seAttr_t g_zcl_seAttrs = {
     .unit_of_measure = 0x00,                                        // kWh
     .multiplier = 1,
-    .divisor = 100,
+    .divisor = ENERGY_DIVISOR,
     .summation_formatting = 0xFA,                                   // bit7 - 1, bit6-bit3 - 15, bit2-bit0 - 2 (b11111010)
     .status = 0,
     .device_type = 0,                                               // 0 - Electric Metering
@@ -326,19 +326,19 @@ zcl_msAttr_t g_zcl_msAttrs = {
     .type = 0x09,               // bit0: Active measurement (AC). bit3: Phase A measurement
     .freq = 0xffff,
     .freq_multiplier = 1,
-    .freq_divisor = 100,
+    .freq_divisor = FREQ_DIVISOR,
     .current = 0xffff,
     .current_multiplier = 1,
-    .current_divisor = 100,
+    .current_divisor = CURRENT_DIVISOR,
     .current_max = DEFAULT_CURRENT_MAX,
     .voltage = 0xffff,
     .voltage_multiplier = 1,
-    .voltage_divisor = 100,
+    .voltage_divisor = VOLTAGE_DIVISOR,
     .voltage_min = DEFAULT_VOLTAGE_MIN,
     .voltage_max = DEFAULT_VOLTAGE_MAX,
     .power = 0x8000,
     .power_multiplier = 1,
-    .power_divisor = 1,
+    .power_divisor = POWER_DIVISOR,
     .power_max = DEFAULT_POWER_MAX,
     .time_reload = DEFAULT_TIME_RELOAD,
     .protect_control = DEFAULT_PROTECT_CONTROL,
@@ -394,4 +394,3 @@ const zcl_specClusterInfo_t g_appClusterList1[] =
 };
 
 uint8_t APP_CB_CLUSTER_NUM1 = (sizeof(g_appClusterList1)/sizeof(g_appClusterList1[0]));
-

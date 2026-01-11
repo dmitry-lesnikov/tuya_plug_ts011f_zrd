@@ -3,6 +3,12 @@
 
 #define AMT_RELAY   1
 
+#define VOLTAGE_DIVISOR         100
+#define FREQ_DIVISOR            1000
+#define CURRENT_DIVISOR         1000
+#define POWER_DIVISOR           10
+#define ENERGY_DIVISOR          1000
+
 #define PROTECT_CONTROL_OFF     0x00
 #define PROTECT_CONTROL_ON      0x01
 #define AUTORESTART_OFF         0x00
@@ -12,12 +18,12 @@
 #define TIME_RELOAD_MIN         5                   // sec
 #define TIME_RELOAD_MAX         60                  // sec
 #define VOLTAGE_MIN             0                   // 0V
-#define VOLTAGE_MAX             30000               // 300V
+#define VOLTAGE_MAX             300 * VOLTAGE_DIVISOR // 300V
 
-#define DEFAULT_CURRENT_MAX     1600                // 16A
-#define DEFAULT_POWER_MAX       3600                // 3600W
-#define DEFAULT_VOLTAGE_MIN     18000               // 180V
-#define DEFAULT_VOLTAGE_MAX     26000               // 260V
+#define DEFAULT_CURRENT_MAX     16 * CURRENT_DIVISOR  // 16A
+#define DEFAULT_POWER_MAX       3000 * POWER_DIVISOR  // 3000W
+#define DEFAULT_VOLTAGE_MIN     180 * VOLTAGE_DIVISOR // 180V
+#define DEFAULT_VOLTAGE_MAX     260 * VOLTAGE_DIVISOR // 260V
 #define DEFAULT_TIME_RELOAD     TIME_RELOAD_MIN     // 5sec
 #define DEFAULT_PROTECT_CONTROL PROTECT_CONTROL_OFF // 0 - off, 1 - on
 #define DEFAULT_AUTORESTART     AUTORESTART_OFF     // 0 - off, 1 - on

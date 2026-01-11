@@ -194,12 +194,12 @@ static void app_zclWriteReqCmd(uint8_t epId, uint16_t clusterId, zclWriteCmd_t *
                 save = true;
             } else if (attr[i].attrID == ZCL_ATTRID_CUSTOM_KEY_LOCK) {
                 uint8_t key_lock = attr[i].attrData[0];
-                printf("key_lock: 0x%02x, ep: %d\r\n", key_lock, epId);
+//                printf("key_lock: 0x%02x, ep: %d\r\n", key_lock, epId);
                 relay_settings.key_lock = key_lock;
                 save = true;
             } else if (attr[i].attrID == ZCL_ATTRID_CUSTOM_LED) {
                 uint8_t led_ctrl = attr[i].attrData[0];
-                printf("led_ctrl: 0x%02x, ep: %d\r\n", led_ctrl, epId);
+//                printf("led_ctrl: 0x%02x, ep: %d\r\n", led_ctrl, epId);
                 if ( led_ctrl >= CONTROL_LED_OFF && led_ctrl <= CONTROL_LED_ON_OFF) {
                     relay_settings.led_control = led_ctrl;
                     save = true;
@@ -224,23 +224,23 @@ static void app_zclWriteReqCmd(uint8_t epId, uint16_t clusterId, zclWriteCmd_t *
         for (uint8_t i = 0; i < numAttr; i++) {
             if (attr[i].attrID == ZCL_ATTRID_RMS_EXTREME_UNDER_VOLTAGE) {
                 int16_t v_min = attr[i].attrData[0] & 0xff;
-                v_min |= (attr[i].attrData[1] << 8) & 0xffff;
-                printf("voltage_min: %d\r\n", v_min);
+                v_min |= (uint16_t)attr[i].attrData[1] << 8;
+//                printf("voltage_min: %d\r\n", v_min);
                 if (v_min >= VOLTAGE_MIN && v_min <= VOLTAGE_MAX) {
                     relay_settings.voltage_min = v_min;
                     save = true;
                 }
             } else if (attr[i].attrID == ZCL_ATTRID_RMS_EXTREME_OVER_VOLTAGE) {
                 int16_t v_max = attr[i].attrData[0] & 0xff;
-                v_max |= (attr[i].attrData[1] << 8) & 0xffff;
-                printf("voltage_max: %d\r\n", v_max);
+                v_max |= (uint16_t)attr[i].attrData[1] << 8;
+//                printf("voltage_max: %d\r\n", v_max);
                 if (v_max >= VOLTAGE_MIN && v_max <= VOLTAGE_MAX) {
                     relay_settings.voltage_max = v_max;
                     save = true;
                 }
             } else if (attr[i].attrID == ZCL_ATTRID_CUSTOM_CURRENT_MAX) {
                 uint16_t i_max = attr[i].attrData[0] & 0xff;
-                i_max |= (attr[i].attrData[1] << 8) & 0xffff;
+                i_max |= (uint16_t)attr[i].attrData[1] << 8;
 //                printf("current_max: %d\r\n", i_max);
                 if (i_max <= DEFAULT_CURRENT_MAX) {
                     relay_settings.current_max = i_max;
@@ -248,7 +248,7 @@ static void app_zclWriteReqCmd(uint8_t epId, uint16_t clusterId, zclWriteCmd_t *
                 }
             } else if (attr[i].attrID == ZCL_ATTRID_CUSTOM_POWER_MAX) {
                 int16_t p_max = attr[i].attrData[0] & 0xff;
-                p_max |= (attr[i].attrData[1] << 8) & 0xffff;
+                p_max |= (uint16_t)attr[i].attrData[1] << 8;
 //                printf("power_max: %d\r\n", p_max);
                 if (p_max <= DEFAULT_POWER_MAX) {
                     relay_settings.power_max = p_max;
@@ -256,7 +256,7 @@ static void app_zclWriteReqCmd(uint8_t epId, uint16_t clusterId, zclWriteCmd_t *
                 }
             } else if (attr[i].attrID == ZCL_ATTRID_CUSTOM_TIME_RELOAD) {
                 uint16_t time = attr[i].attrData[0] & 0xff;
-                time |= (attr[i].attrData[1] << 8) & 0xffff;
+                time |= (uint16_t)attr[i].attrData[1] << 8;
 //                printf("time_reload: %d\r\n", time);
                 if (time >= TIME_RELOAD_MIN && time <= TIME_RELOAD_MAX) {
                     relay_settings.time_reload = time;
@@ -941,5 +941,3 @@ status_t app_meteringCb(zclIncomingAddrInfo_t *pAddrInfo, uint8_t cmdId, void *c
 //    printf("app_meteringCb\r\n");
     return ZCL_STA_SUCCESS;
 }
-
-
